@@ -3,17 +3,19 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.12.35527.113
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnectFour.UI", "XL.ZJ.ConnectFour.UI\XL.ZJ.ConnectFour.UI.csproj", "{8315B3FD-F840-42B6-8677-19D34D06BAF3}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.UI", "XL.ZJ.ConnectFour.UI\XL.ZJ.ConnectFour.UI.csproj", "{8315B3FD-F840-42B6-8677-19D34D06BAF3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnectFour.BL", "XL.ZJ.ConnectFour.BL\XL.ZJ.ConnectFour.BL.csproj", "{AA44B5A2-FA9C-4415-8507-08295D4DB906}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.BL", "XL.ZJ.ConnectFour.BL\XL.ZJ.ConnectFour.BL.csproj", "{AA44B5A2-FA9C-4415-8507-08295D4DB906}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnectFour.BL.Models", "XL.ZJ.ConnectFour.BL.Models\XL.ZJ.ConnectFour.BL.Models.csproj", "{908ECA1C-60E1-4ACB-8466-5E73043BD511}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.BL.Models", "XL.ZJ.ConnectFour.BL.Models\XL.ZJ.ConnectFour.BL.Models.csproj", "{908ECA1C-60E1-4ACB-8466-5E73043BD511}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnectFour.PL", "XL.ZJ.ConnectFour.PL\XL.ZJ.ConnectFour.PL.csproj", "{ADD31D19-9E57-46AF-8311-B9F7465EDE4E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.PL", "XL.ZJ.ConnectFour.PL\XL.ZJ.ConnectFour.PL.csproj", "{ADD31D19-9E57-46AF-8311-B9F7465EDE4E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnectFour.BL.Test", "XL.ZJ.ConnectFour.BL.Test\XL.ZJ.ConnectFour.BL.Test.csproj", "{CA0F4640-14FF-461F-8ED0-545F7A818B60}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.BL.Test", "XL.ZJ.ConnectFour.BL.Test\XL.ZJ.ConnectFour.BL.Test.csproj", "{CA0F4640-14FF-461F-8ED0-545F7A818B60}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnectFour.PL.Test", "XL.ZJ.ConnectFour.PL.Test\XL.ZJ.ConnectFour.PL.Test.csproj", "{EF71D52F-48B1-4E70-8F7E-3D44F1F58799}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.PL.Test", "XL.ZJ.ConnectFour.PL.Test\XL.ZJ.ConnectFour.PL.Test.csproj", "{EF71D52F-48B1-4E70-8F7E-3D44F1F58799}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnectFour.MigrationHandler", "XL.ZJ.ConnectFour.MigrationHandler\XL.ZJ.ConnectFour.MigrationHandler.csproj", "{9D308053-7934-4E12-BF9E-EE72C394176D}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,8 +47,15 @@ Global
 		{EF71D52F-48B1-4E70-8F7E-3D44F1F58799}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EF71D52F-48B1-4E70-8F7E-3D44F1F58799}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EF71D52F-48B1-4E70-8F7E-3D44F1F58799}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9D308053-7934-4E12-BF9E-EE72C394176D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D308053-7934-4E12-BF9E-EE72C394176D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D308053-7934-4E12-BF9E-EE72C394176D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D308053-7934-4E12-BF9E-EE72C394176D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D72CBFD1-5D4D-4B8D-8C6B-A85CEE66A7EA}
 	EndGlobalSection
 EndGlobal
