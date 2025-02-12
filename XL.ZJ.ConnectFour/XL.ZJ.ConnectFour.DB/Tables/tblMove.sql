@@ -1,0 +1,9 @@
+﻿CREATE TABLE [dbo].[tblMove]
+(
+	[Id] UNIQUEIDENTIFIER NOT NULL PRIMARY KEY, 
+    [GameId] UNIQUEIDENTIFIER NOT NULL, 
+    [PlayerId] UNIQUEIDENTIFIER NOT NULL, 
+    [Column] INT NOT NULL, 
+    [Row] INT NOT NULL, 
+    [Player_Turn] INT NOT NULL
+)

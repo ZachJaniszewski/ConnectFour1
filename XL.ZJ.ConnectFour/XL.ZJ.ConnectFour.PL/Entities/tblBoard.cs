@@ -16,7 +16,7 @@ namespace XL.ZJ.ConnectFour.PL.Entities
 
         public int Board_Width { get; set; }
 
-        public string BoardState { get; set; }
+        public string Board_State { get; set; }
 
     
 

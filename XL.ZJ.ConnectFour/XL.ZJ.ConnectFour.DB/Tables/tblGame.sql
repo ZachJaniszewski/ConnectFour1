@@ -1,0 +1,13 @@
+﻿CREATE TABLE [dbo].[tblGame]
+(
+	[Id] UNIQUEIDENTIFIER NOT NULL PRIMARY KEY, 
+    [PlayerId1] UNIQUEIDENTIFIER NOT NULL, 
+    [PlayerId2] UNIQUEIDENTIFIER NOT NULL, 
+    [BoardId] UNIQUEIDENTIFIER NOT NULL, 
+    [Title] NVARCHAR(50) NOT NULL, 
+    [GameDate] DATETIME NOT NULL, 
+    [Player1_Color] NVARCHAR(50) NOT NULL, 
+    [Player2_Color] NVARCHAR(50) NOT NULL, 
+    [GameStatus] NVARCHAR(50) NOT NULL, 
+    [isWinner] BIT NULL
+)
