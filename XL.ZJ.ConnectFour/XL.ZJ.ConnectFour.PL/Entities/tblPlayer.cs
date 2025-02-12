@@ -6,14 +6,20 @@ using System.Threading.Tasks;
 
 namespace XL.ZJ.ConnectFour.PL.Entities
 {
-    public class User
+    public class tblPlayer
     {
 
         public Guid Id { get; set; }
 
-        public string Username { get; set; }
+        public string UserName { get; set; }
 
         public string Password { get; set; }
+
+        public int Wins {  get; set; }
+
+        public int Losses { get; set; }
+
+        public int Draw { get; set; }
 
 
 

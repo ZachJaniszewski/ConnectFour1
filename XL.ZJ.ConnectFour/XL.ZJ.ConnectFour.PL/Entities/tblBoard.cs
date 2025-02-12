@@ -6,18 +6,20 @@ using System.Threading.Tasks;
 
 namespace XL.ZJ.ConnectFour.PL.Entities
 {
-    public class Moves
+    internal class tblBoard
     {
-
         public Guid Id { get; set; }
 
         public Guid GameId { get; set; }
 
-        public Guid PlayerId { get; set; }
+        public int Board_Height { get; set; }
 
-        public int Column { get; set; }
+        public int Board_Width { get; set; }
 
-        public int Row { get; set; }    
+        public string BoardState { get; set; }
+
+    
+
 
     }
 }
