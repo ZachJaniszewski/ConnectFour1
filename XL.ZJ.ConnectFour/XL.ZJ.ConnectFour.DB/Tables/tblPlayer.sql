@@ -5,5 +5,5 @@
     [Password] NCHAR(10) NOT NULL, 
     [Wins] INT NULL, 
     [Losses] INT NULL, 
-    [Draws] INT NULL 
+    [Draw] INT NULL 
 )
