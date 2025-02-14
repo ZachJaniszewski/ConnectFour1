@@ -1,6 +1,6 @@
 ﻿namespace XL.ZJ.ConnectFour.PL.Entities
 {
-    public class tblBoard
+    public partial class tblBoard
     {
         public Guid Id { get; set; }
 
@@ -12,7 +12,7 @@
 
         public string Board_State { get; set; }
 
-    
+        public virtual tblGame Game { get; set; }
 
 
     }
