@@ -3,13 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-
+using Microsoft.EntityFrameworkCore;
+using XL.ZJ.ConnectFour.PL.Entities;
 
 namespace XL.ZJ.ConnectFour.PL.Data
 {
     public partial class ConnectFourEntities : DbContext
     {
-        public ConnectFourEntities() : base()  
+        public ConnectFourEntities() : base()
         {
         }
 
@@ -21,7 +22,7 @@ namespace XL.ZJ.ConnectFour.PL.Data
         public virtual DbSet<tblBoard> tblBoards { get; set; }
         public virtual DbSet<tblGame> tblGames { get; set; }
         public virtual DbSet<tblMove> tblMoves { get; set; }
-        public virtual DbSet<tblPlayer> tblPlayers { get; set; }  
+        public virtual DbSet<tblPlayer> tblPlayers { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
@@ -66,5 +67,18 @@ namespace XL.ZJ.ConnectFour.PL.Data
                 entity.Property(e => e.Id).ValueGeneratedNever();
             });
 
+            modelBuilder.Entity<tblPlayer>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.ToTable("tblPlayer");
+                entity.Property(e => e.Id).ValueGeneratedNever();
+                entity.Property(e => e.UserName)
+                    .HasMaxLength(50)
+                    .IsUnicode(false);
+                entity.Property(e => e.Password)
+                    .HasMaxLength(100)
+                    .IsUnicode(false);
+            });
+        }
     }
 }

@@ -1,6 +1,6 @@
 using XL.ZJ.ConnectFour.PL.Data;
 using Microsoft.EntityFrameworkCore;
-using XL.ZJ.ConnectFour.PL.Data;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
