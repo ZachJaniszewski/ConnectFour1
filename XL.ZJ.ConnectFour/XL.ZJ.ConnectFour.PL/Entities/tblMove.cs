@@ -1,12 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace XL.ZJ.ConnectFour.PL.Entities
+﻿namespace XL.ZJ.ConnectFour.PL.Entities
 {
-    public class tblMove
+    public partial class tblMove
     {
 
         public Guid Id { get; set; }
@@ -19,7 +13,9 @@ namespace XL.ZJ.ConnectFour.PL.Entities
 
         public int Row { get; set; }    
 
-        public int Player_Turn { get; set; }    
+        public int Player_Turn { get; set; }
 
+        public virtual ICollection<tblGame> Games { get; set; }
+        public virtual ICollection<tblPlayer> Players { get; set; }
     }
 }

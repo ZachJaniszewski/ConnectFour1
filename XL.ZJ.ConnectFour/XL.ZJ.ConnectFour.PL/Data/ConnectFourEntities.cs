@@ -1,11 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection.Emit;
 using System.Text;
 using System.Threading.Tasks;
-using XL.ZJ.ConnectFour.PL.Entities;
-using Microsoft.EntityFrameworkCore;
 
 
 namespace XL.ZJ.ConnectFour.PL.Data
@@ -69,19 +66,5 @@ namespace XL.ZJ.ConnectFour.PL.Data
                 entity.Property(e => e.Id).ValueGeneratedNever();
             });
 
-            modelBuilder.Entity<tblPlayer>(entity =>
-            {
-                entity.HasKey(e => e.Id);
-                entity.ToTable("tblPlayer");
-                entity.Property(e => e.Id).ValueGeneratedNever();
-                entity.Property(e => e.Draw);
-                entity.Property(e => e.UserName)
-                    .HasMaxLength(50)
-                    .IsUnicode(false);
-                entity.Property(e => e.Password)
-                    .HasMaxLength(100)
-                    .IsUnicode(false);
-            });
-        }
     }
 }

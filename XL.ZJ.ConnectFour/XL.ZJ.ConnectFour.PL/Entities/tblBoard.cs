@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace XL.ZJ.ConnectFour.PL.Entities
+﻿namespace XL.ZJ.ConnectFour.PL.Entities
 {
     public class tblBoard
     {
@@ -19,7 +13,7 @@ namespace XL.ZJ.ConnectFour.PL.Entities
         public string Board_State { get; set; }
 
     
-        //changes
+
 
     }
 }

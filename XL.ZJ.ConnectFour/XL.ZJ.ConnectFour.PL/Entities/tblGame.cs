@@ -1,13 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics.Contracts;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace XL.ZJ.ConnectFour.PL.Entities
+﻿namespace XL.ZJ.ConnectFour.PL.Entities
 {
-    public class tblGame
+    public partial class tblGame
     {
 
         public Guid Id { get; set; }
@@ -30,7 +23,10 @@ namespace XL.ZJ.ConnectFour.PL.Entities
 
         public bool isWinner {  get; set; }
 
+        public virtual tblBoard Board { get; set; }
 
+        public virtual ICollection<tblMove> Moves { get; set; }
+        public virtual ICollection<tblPlayer> Players { get; set; }
 
         //
 
