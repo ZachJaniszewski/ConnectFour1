@@ -19,7 +19,7 @@ namespace XL.ZJ.ConnectFour.PL.Entities
         public string Board_State { get; set; }
 
     
-
+        //change
 
     }
 }
