@@ -12,8 +12,7 @@
 
         public string Board_State { get; set; }
 
-    
-
+        public virtual tblGame Game { get; set; }
 
     }
 }

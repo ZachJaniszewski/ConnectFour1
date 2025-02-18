@@ -23,12 +23,10 @@
 
         public bool isWinner {  get; set; }
 
+        public virtual tblPlayer Player1 { get; set; }
+        public virtual tblPlayer Player2 { get; set; }
         public virtual tblBoard Board { get; set; }
-
         public virtual ICollection<tblMove> Moves { get; set; }
-        public virtual ICollection<tblPlayer> Players { get; set; }
-
-        //
 
     }
 }

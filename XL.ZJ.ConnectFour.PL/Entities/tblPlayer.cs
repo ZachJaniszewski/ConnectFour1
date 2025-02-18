@@ -13,10 +13,7 @@
 
         public int Losses { get; set; }
 
-        public int Draw { get; set; }
-
-        public virtual ICollection<tblGame> Games { get; set; }
-        public virtual ICollection<tblMove> Moves { get; set; }
+        public int Draws { get; set; }
 
     }
 }

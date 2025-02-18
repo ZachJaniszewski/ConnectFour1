@@ -47,7 +47,7 @@ namespace XL.ZJ.ConnectFour.PL.Test
             entity.Password = "Password";
             entity.Wins = 0;
             entity.Losses = 0;
-            entity.Draw = 0;
+            entity.Draws = 0;
 
             
 

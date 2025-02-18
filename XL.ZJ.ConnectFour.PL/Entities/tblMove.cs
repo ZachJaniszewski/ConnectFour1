@@ -15,7 +15,7 @@
 
         public int Player_Turn { get; set; }
 
-        public virtual ICollection<tblGame> Games { get; set; }
-        public virtual ICollection<tblPlayer> Players { get; set; }
+        public virtual tblGame Game { get; set; }
+        public virtual tblPlayer Player { get; set; }
     }
 }
