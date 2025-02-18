@@ -5,101 +5,68 @@ using System;
 using System.Linq;
 using XL.ZJ.ConnectFour.PL.Data;
 using XL.ZJ.ConnectFour.PL.Entities;
+
 namespace XL.ZJ.ConnectFour.PL.Test
 {
     [TestClass]
-    public class utBoard
+    public class utBoard : utBase<tblBoard>
     {
-        protected ConnectFourEntities dc;
-        protected IDbContextTransaction transaction;
-
-        [TestInitialize]
-        public void Initialize()
-        {
-            dc = new ConnectFourEntities();
-            transaction = dc.Database.BeginTransaction();
-        }
-
-        [TestCleanup]
-        public void Cleanup()
-        {
-            transaction.Rollback();
-            transaction.Dispose();
-            dc = null;
-        }
 
         [TestMethod]
         public void LoadTest()
         {
-
-            Assert.IsTrue(dc.tblBoards.Count() >= 0);
+            var list = base.LoadTest();
+            Assert.AreEqual(6, list.Count());
         }
 
         [TestMethod]
-
         public void InsertTest()
         {
+            // Make an entity
+            tblBoard entity = new tblBoard
+            {
+                Id = Guid.NewGuid(),
+                GameId = Guid.NewGuid(),
+                Board_Height = 6,
+                Board_Width = 7,
+                Board_State = "Empty"
+            };
 
-            //Make an entity
-            tblBoard entity = new tblBoard();
-            entity.Id = Guid.NewGuid();
-            entity.GameId = Guid.NewGuid();
-            entity.Board_Height = 6;
-            entity.Board_Width = 7;
-            entity.Board_State = "Empty";
-
-
-            //Add the entity to the database
-            dc.tblBoards.Add(entity);
-
-            //Commit the changes
-            int result = dc.SaveChanges();
+            int result = base.InsertTest(entity);
             Assert.AreEqual(1, result);
-
         }
 
         [TestMethod]
-
         public void UpdateTest()
         {
-
-            tblBoard entity = dc.tblBoards.FirstOrDefault();
-            if (entity != null) 
+            var item = base.LoadTest().FirstOrDefault();
+            if (item != null)
             {
-                entity.Board_State = "Updated";
-                int result = dc.SaveChanges();
-                Assert.IsTrue (result > 0);
-            
+                item.Board_State = "Updated";
+                int result = base.UpdateTest(item);
+                Assert.IsTrue(result > 0);
             }
-
-
         }
 
         [TestMethod]
         public void DeleteTest()
         {
-
-            tblBoard entity = dc.tblBoards.FirstOrDefault();
+            var entity = base.LoadTest().FirstOrDefault();
             if (entity != null)
             {
-
-                dc.tblBoards.Remove(entity);
-                int result = dc.SaveChanges();
+                int result = base.DeleteTest(entity);
                 Assert.AreNotEqual(result, 0);
             }
-
-            
-
         }
 
         [TestMethod]
-        public void LoadIdTest()
+        public void LoadByIdTest()
         {
-            var testId = dc.tblBoards.FirstOrDefault()?.Id; 
-            if (testId != null)
+            var item = base.LoadTest().FirstOrDefault();
+            if (item != null)
             {
-                tblBoard entity = dc.tblBoards.Where(e => e.Id == testId).FirstOrDefault();
-                Assert.AreEqual(entity.Id, testId);
+                tblBoard entity = dc.tblBoards.Where(e => e.Id == item.Id).FirstOrDefault();
+                Assert.AreEqual(entity.Id, item.Id);
             }
         }
     }

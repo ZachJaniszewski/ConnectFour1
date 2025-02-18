@@ -16,6 +16,10 @@ namespace XL.ZJ.ConnectFour.PL.Data
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
+            if (!optionsBuilder.IsConfigured)
+            {
+                optionsBuilder.UseSqlServer("Server=server-101521082-120524460.database.windows.net;Database=bigprojectdb;User ID=120524460db;Password=Test123!");
+            }
         }
 
         Guid[] playerId = new Guid[2];
