@@ -50,10 +50,16 @@ namespace XL.ZJ.ConnectFour.PL.Test
         [TestMethod]
         public void DeleteTest()
         {
-            tblPlayer entity = dc.tblPlayers.FirstOrDefault();
-            if (entity != null)
+            tblPlayer player = dc.tblPlayers.FirstOrDefault();
+            if (player != null)
             {
-                dc.tblPlayers.Remove(entity);
+             
+                var games = dc.tblGames.Where(g => g.Player1Id == player.Id || g.Player2Id == player.Id);
+                dc.tblGames.RemoveRange(games);
+                dc.SaveChanges();
+
+              
+                dc.tblPlayers.Remove(player);
                 int result = dc.SaveChanges();
                 Assert.AreNotEqual(result, 0);
             }

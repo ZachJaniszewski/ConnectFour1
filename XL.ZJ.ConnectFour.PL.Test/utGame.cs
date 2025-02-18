@@ -21,18 +21,24 @@ namespace XL.ZJ.ConnectFour.PL.Test
         [TestMethod]
         public void InsertTest()
         {
-            //Make an entity
+            tblPlayer player = new tblPlayer();
+            player.Id = Guid.NewGuid();
+            player.UserName = "tester";
+            player.Password = "password";
+            dc.tblPlayers.Add(player);
+            dc.SaveChanges();
+
             tblGame entity = new tblGame();
             entity.Id = Guid.NewGuid();
-            entity.Player1Id = Guid.NewGuid();
-            entity.Player2Id = Guid.NewGuid();
-            entity.BoardId = Guid.NewGuid();
+            entity.Player1Id = player.Id;  
+            entity.Player2Id = player.Id;
             entity.Title = "test";
             entity.GameDate = DateTime.Now;
-            entity.Player1_Color = "Red";
-            entity.Player2_Color = "Yellow";
-            entity.GameStatus = "In Progress";
+            entity.Player1_Color = "red";
+            entity.Player2_Color = "blue";
+            entity.GameStatus = "in progress";
             entity.isWinner = false;
+
             dc.tblGames.Add(entity);
             int result = dc.SaveChanges();
             Assert.AreEqual(1, result);

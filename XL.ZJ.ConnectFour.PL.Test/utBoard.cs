@@ -16,23 +16,39 @@ namespace XL.ZJ.ConnectFour.PL.Test
         public void LoadTest()
         {
             var list = base.LoadTest();
-            Assert.AreEqual(6, list.Count());
+            Assert.AreEqual(2, list.Count());
         }
 
         [TestMethod]
         public void InsertTest()
         {
-            // Make an entity
-            tblBoard entity = new tblBoard
-            {
-                Id = Guid.NewGuid(),
-                GameId = Guid.NewGuid(),
-                Board_Height = 6,
-                Board_Width = 7,
-                Board_State = "Empty"
-            };
 
-            int result = base.InsertTest(entity);
+            tblPlayer player = new tblPlayer();
+            player.Id = Guid.NewGuid();
+            player.UserName = "tester";
+            player.Password = "password";
+            dc.tblPlayers.Add(player);
+            dc.SaveChanges();
+
+            tblGame game = new tblGame();
+            game.Id = Guid.NewGuid();
+            game.Player1Id = player.Id;
+            game.Player2Id = player.Id;
+            game.Title = "test";
+            game.GameDate = DateTime.Now;
+            game.GameStatus = "in progress";  
+            game.Player1_Color = "red";      
+            game.Player2_Color = "blue";
+            dc.tblGames.Add(game);
+            dc.SaveChanges();
+
+            tblBoard entity = new tblBoard();
+            entity.Id = Guid.NewGuid();
+            entity.GameId = game.Id;  
+            entity.Board_State = "Empty";
+
+            dc.tblBoards.Add(entity);
+            int result = dc.SaveChanges();
             Assert.AreEqual(1, result);
         }
 

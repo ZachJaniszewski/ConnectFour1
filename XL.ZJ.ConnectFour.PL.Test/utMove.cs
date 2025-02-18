@@ -22,13 +22,33 @@ namespace XL.ZJ.ConnectFour.PL.Test
         public void InsertTest()
         {
             //Make an entity
+            tblPlayer player = new tblPlayer();
+            player.Id = Guid.NewGuid();
+            player.UserName = "tester";
+            player.Password = "password";
+            dc.tblPlayers.Add(player);
+            dc.SaveChanges();
+
+            tblGame game = new tblGame();
+            game.Id = Guid.NewGuid();
+            game.Player1Id = player.Id;
+            game.Player2Id = player.Id;
+            game.Title = "test";
+            game.GameDate = DateTime.Now;
+            game.GameStatus = "in progress";
+            game.Player1_Color = "red";
+            game.Player2_Color = "blue";
+            game.isWinner = false;
+            dc.tblGames.Add(game);
+            dc.SaveChanges();
+
             tblMove entity = new tblMove();
             entity.Id = Guid.NewGuid();
-            entity.GameId = Guid.NewGuid();
-            entity.PlayerId = Guid.NewGuid();
+            entity.GameId = game.Id;  
             entity.Column = 1;
-            entity.Row = 2;
-            entity.Player_Turn = 1;
+            entity.Row = 1;
+            entity.PlayerId = player.Id;
+
             dc.tblMoves.Add(entity);
             int result = dc.SaveChanges();
             Assert.AreEqual(1, result);
@@ -40,7 +60,7 @@ namespace XL.ZJ.ConnectFour.PL.Test
             tblMove entity = dc.tblMoves.FirstOrDefault();
             if (entity != null)
             {
-                entity.Column = 3;
+                entity.Column = 2;
                 int result = dc.SaveChanges();
                 Assert.IsTrue(result > 0);
             }
