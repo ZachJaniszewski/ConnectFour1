@@ -1,0 +1,10 @@
+﻿global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Storage;
+global using Microsoft.Extensions.Logging;
+global using System.Linq.Expressions;
+global using System.Threading.Tasks;
+global using XL.ZJ.ConnectFour.BL.Models;
+global using XL.ZJ.ConnectFour.PL.Data;
+global using XL.ZJ.ConnectFour.PL.Entities;
+global using System.Security.Cryptography;
+global using System.Text;

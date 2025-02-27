@@ -1,6 +1,6 @@
 ﻿namespace XL.ZJ.ConnectFour.PL.Entities
 {
-    public partial class tblMove
+    public partial class tblMove : IEntity
     {
 
         public Guid Id { get; set; }

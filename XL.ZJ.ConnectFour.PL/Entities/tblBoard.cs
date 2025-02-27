@@ -1,6 +1,6 @@
 ﻿namespace XL.ZJ.ConnectFour.PL.Entities
 {
-    public partial class tblBoard
+    public partial class tblBoard : IEntity
     {
         public Guid Id { get; set; }
 

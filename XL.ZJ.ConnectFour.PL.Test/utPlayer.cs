@@ -1,13 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore.Storage;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace XL.ZJ.ConnectFour.PL.Test
+﻿namespace XL.ZJ.ConnectFour.PL.Test
 {
     [TestClass]
     public class utPlayer : utBase<tblPlayer>

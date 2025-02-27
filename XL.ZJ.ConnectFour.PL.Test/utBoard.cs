@@ -1,12 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System;
-using System.Linq;
-using XL.ZJ.ConnectFour.PL.Data;
-using XL.ZJ.ConnectFour.PL.Entities;
-
-namespace XL.ZJ.ConnectFour.PL.Test
+﻿namespace XL.ZJ.ConnectFour.PL.Test
 {
     [TestClass]
     public class utBoard : utBase<tblBoard>
