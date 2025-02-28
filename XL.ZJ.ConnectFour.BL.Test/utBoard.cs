@@ -1,17 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace XL.ZJ.ConnectFour.BL.Test
+﻿namespace XL.ZJ.ConnectFour.BL.Test
 {
     [TestClass]
     public class utBoard : utBase<tblBoard>
     {
         [TestMethod]
-        public async void LoadTest()
+        public async Task LoadTest()
         {
             var boards = await new BoardManager(options, logger).LoadAsync();
             Assert.IsNotNull(boards);
@@ -19,7 +12,7 @@ namespace XL.ZJ.ConnectFour.BL.Test
 
 
         [TestMethod]
-        public async void InsertTest()
+        public async Task InsertTest()
         {
           
             Board entity = new Board()

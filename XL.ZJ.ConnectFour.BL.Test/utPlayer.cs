@@ -1,23 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace XL.ZJ.ConnectFour.BL.Test
+﻿namespace XL.ZJ.ConnectFour.BL.Test
 {
     [TestClass]
     public class utPlayer : utBase<tblPlayer>
     {
         [TestMethod]
-        public async void LoadTest()
+        public async Task LoadTest()
         {
             Assert.IsNotNull(await new PlayerManager(options, logger).LoadAsync());
         }
 
 
         [TestMethod]
-        public async void InsertTest()
+        public async Task InsertTest()
         {
 
             Player entity = new Player()
@@ -60,8 +54,8 @@ namespace XL.ZJ.ConnectFour.BL.Test
         public async Task LoginSuccessTest()
         {
        
-            Assert.IsTrue(await new PlayerManager(options, logger).Login(new Player { UserName = "player1", Password = "password1" }));
-            Assert.IsTrue(await new PlayerManager(options, logger).Login(new Player { UserName = "player2", Password = "password2" }));
+            Assert.IsTrue(await new PlayerManager(options, logger).Login(new Player { UserName = "Xue", Password = "maple" }));
+            Assert.IsTrue(await new PlayerManager(options, logger).Login(new Player { UserName = "Zachary", Password = "maple" }));
         }
 
         [TestMethod]

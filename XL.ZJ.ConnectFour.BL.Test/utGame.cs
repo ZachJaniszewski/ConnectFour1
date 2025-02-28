@@ -1,23 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace XL.ZJ.ConnectFour.BL.Test
+﻿namespace XL.ZJ.ConnectFour.BL.Test
 {
     [TestClass]
     public class utGame : utBase<tblGame>
     {
         [TestMethod]
-        public async void LoadTest()
+        public async Task LoadTest()
         {
             Assert.IsNotNull(await new GameManager(options, logger).LoadAsync());
         }
 
 
         [TestMethod]
-        public async void InsertTest()
+        public async Task InsertTest()
         {
 
             Game entity = new Game()

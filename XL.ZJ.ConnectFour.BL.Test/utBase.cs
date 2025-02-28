@@ -1,11 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace XL.ZJ.ConnectFour.BL.Test
+﻿namespace XL.ZJ.ConnectFour.BL.Test
 {
     [TestClass]
     public abstract class utBase<T> where T : class
