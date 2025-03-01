@@ -51,9 +51,14 @@
             tblMove entity = dc.tblMoves.FirstOrDefault();
             if (entity != null)
             {
-                entity.Column = 2;
+                int originalColumn = entity.Column;
+                entity.Column = originalColumn == 1 ? 2 : 1;
                 int result = dc.SaveChanges();
-                Assert.IsTrue(result > 0);
+                Assert.AreEqual(1, result, "Update should affect exactly one row");
+
+         
+                tblMove updatedEntity = dc.tblMoves.FirstOrDefault(m => m.Id == entity.Id);
+                Assert.AreNotEqual(originalColumn, updatedEntity.Column, "Column should have changed");
             }
         }
 

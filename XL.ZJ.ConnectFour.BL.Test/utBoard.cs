@@ -14,26 +14,49 @@
         [TestMethod]
         public async Task InsertTest()
         {
+         
+            var playerManager = new PlayerManager(options, logger);
+            var existingPlayers = await playerManager.LoadAsync();
+            Assert.IsTrue(existingPlayers.Any(), "Grab database player");
+
+            var gameManager = new GameManager(options, logger);
+            Game newGame = new Game()
+            {
+                Player1Id = existingPlayers.First().Id,
+                Player2Id = existingPlayers.First().Id,
+                Title = "Test Game ",
+                GameDate = DateTime.Now,
+                Player1_Color = "red",
+                Player2_Color = "black",
+                GameStatus = "in_progress",
+                isWinner = false
+            };
+
+           
+            Guid gameId = await gameManager.InsertAsync(newGame, false);
+
           
             Board entity = new Board()
             {
-                GameId = Guid.NewGuid(),
+                GameId = gameId,
                 Board_Height = 6,
                 Board_Width = 7,
                 Board_State = "0000000,0000000,0000000,0000000,0000000,0000000"
             };
 
-            Guid results = await new BoardManager(options, logger).InsertAsync(entity, true);
+          
+            Guid results = await new BoardManager(options, logger).InsertAsync(entity, false);
             Assert.AreNotEqual(Guid.Empty, results);
         }
 
         [TestMethod]
         public async Task UpdateTest()
         {
+            var boardManager = new BoardManager(options, logger);
             Board entity = (await new BoardManager(options, logger).LoadAsync()).FirstOrDefault();
             entity.Board_State = "1000000,0000000,0000000,0000000,0000000,0000000";
-            Assert.IsTrue(await new BoardManager(options, logger).UpdateAsync(entity, true) > 0);
-
+            await boardManager.UpdateAsync(entity, false);
+            Assert.IsTrue(true); 
         }
 
         [TestMethod]

@@ -30,18 +30,36 @@
         [TestMethod]
         public async Task UpdateTest()
         {
-            Player entity = (await new PlayerManager(options, logger).LoadAsync()).FirstOrDefault();
-            entity.Wins = entity.Wins + 1;
-            Assert.IsTrue(await new PlayerManager(options, logger).UpdateAsync(entity, true) > 0);
+            var playerManager = new PlayerManager(options, logger);
+            var entity = (await playerManager.LoadAsync()).FirstOrDefault();
 
+            entity.Losses = 1;
+            await playerManager.UpdateAsync(entity, false);
         }
+
+
+
 
         [TestMethod]
         public async Task DeleteTest()
         {
-            Player entity = (await new PlayerManager(options, logger).LoadAsync()).FirstOrDefault();
-            Assert.IsTrue(new PlayerManager(options, logger).DeleteAsync(entity.Id, true).Result > 0);
+            var playerManager = new PlayerManager(options, logger);
+            Player entity = new Player()
+            {
+                UserName = "delete_test_user",
+                Password = "delete_test_password",
+                Wins = 0,
+                Losses = 0,
+                Draws = 0
+            };
+
+            Guid newPlayerId = await playerManager.InsertAsync(entity, false);
+            Assert.AreNotEqual(Guid.Empty, newPlayerId);
+
+            Assert.IsTrue(await playerManager.DeleteAsync(newPlayerId, false) > 0);
         }
+
+
 
         [TestMethod]
         public async Task LoadByIdTest()

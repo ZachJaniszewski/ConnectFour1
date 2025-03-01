@@ -13,17 +13,22 @@
         [TestMethod]
         public async Task InsertTest()
         {
+            
+            var gameManager = new GameManager(options, logger);
+            var games = await gameManager.LoadAsync();
+            Assert.IsTrue(games.Any(), "Grab a game from the database");
 
+           
             Move entity = new Move()
             {
-                GameId = Guid.NewGuid(),
-                PlayerId = Guid.NewGuid(),
+                GameId = games.First().Id,  
+                PlayerId = games.First().Player1Id,  
                 Column = 2,
                 Row = 1,
                 PlayerTurn = 1
             };
 
-            Guid results = await new MoveManager(options, logger).InsertAsync(entity, true);
+            Guid results = await new MoveManager(options, logger).InsertAsync(entity, false);
             Assert.AreNotEqual(Guid.Empty, results);
         }
 
