@@ -38,5 +38,8 @@ namespace XL.ZJ.ConnectFour.BL.Models
         [DisplayName("Player 2")]
         public string Player2Name { get; set; }
 
+        [DisplayName("Current Player")]
+        public int CurrentPlayer {  get; set; }  
+
     }
 }

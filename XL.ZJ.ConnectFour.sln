@@ -17,6 +17,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.PL.Test",
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.MigrationHandler", "XL.ZJ.ConnectFour.MigrationHandler\XL.ZJ.ConnectFour.MigrationHandler.csproj", "{9D308053-7934-4E12-BF9E-EE72C394176D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnecFour.API", "XL.ZJ.ConnecFour.API\XL.ZJ.ConnecFour.API.csproj", "{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -51,12 +53,10 @@ Global
 		{9D308053-7934-4E12-BF9E-EE72C394176D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9D308053-7934-4E12-BF9E-EE72C394176D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9D308053-7934-4E12-BF9E-EE72C394176D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{02A805A0-08E4-4B8B-91F7-65787DCAA812}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{02A805A0-08E4-4B8B-91F7-65787DCAA812}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{02A805A0-08E4-4B8B-91F7-65787DCAA812}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{02A805A0-08E4-4B8B-91F7-65787DCAA812}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{02A805A0-08E4-4B8B-91F7-65787DCAA812}.Release|Any CPU.Build.0 = Release|Any CPU
-		{02A805A0-08E4-4B8B-91F7-65787DCAA812}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

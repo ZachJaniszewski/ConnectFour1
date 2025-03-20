@@ -1,0 +1,6 @@
+@XL.ZJ.ConnecFour.API_HostAddress = http://localhost:5041
+
+GET {{XL.ZJ.ConnecFour.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
