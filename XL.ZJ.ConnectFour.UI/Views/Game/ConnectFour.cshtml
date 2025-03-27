@@ -1,0 +1,155 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Four</title>
+    <style>
+
+    body {
+        font-family: Tahoma;
+        background-color: black;
+        color: white;
+        text-align: center;
+        margin: 20px;
+    }
+
+    h1 {
+        margin-bottom: 40px;
+    }
+
+    .gameStatus {
+
+        margin: 10px 0;
+        font-weight: bold;
+    }
+
+     .gameBoard {
+         display: table;
+         margin: 0 auto;
+         background-color: blue;
+         padding: 10px;
+         border-spacing: 5px;
+    }
+
+    .row {
+        display: table-row;
+    }
+
+    .cell {
+        display: table-cell;
+        width: 40px;
+        height:40px;
+        background-color: white;
+        border-radius: 50%;
+    }
+
+    .cell.red {
+        background-color: red;
+    }
+
+    .cell.yellow {
+        background-color: yellow;
+
+    }
+
+    .controls {
+            margin-top: 20px;
+        }
+
+        button {
+            background-color: #666666;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Connect Four</h1>
+
+    <div class="gameStatus">Player 1's Turn</div>
+
+    <!-- Game board -->
+    <div class="gameBoard">
+        <!-- Row 1 -->
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+        <!-- Row 2 -->
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+        <!-- Row 3 -->
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell "></div>
+            <div class="cell"></div>
+            <div class="cell yellow"></div>
+        </div>
+        <!-- Row 4 -->
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell red"></div>
+        </div>
+        <!-- Row 5 -->
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+        <!-- Row 6 -->
+        <div class="row">
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+            <div class="cell red"></div>
+            <div class="cell yellow"></div>
+            <div class="cell"></div>
+            <div class="cell"></div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="newGame">New Game</button>
+        <button id="reset">Reset</button>
+    </div>
+</body>
+</html>
+
+
+
+
+
+
+
+
