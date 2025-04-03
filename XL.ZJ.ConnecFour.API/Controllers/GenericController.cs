@@ -1,4 +1,5 @@
-﻿using XL.ZJ.ConnectFour.API.Helpers;
+﻿using Microsoft.EntityFrameworkCore;
+using XL.ZJ.ConnectFour.API.Helpers;
 
 namespace XL.ZJ.ConnecFour.API.Controllers
 {
