@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>XL.ZJ.ConnectFour.API</name>
+    </assembly>
+    <members>
+        <member name="M:XL.ZJ.ConnecFour.API.Controllers.GenericController`3.Get">
+            <summary>
+            Retrieves all the entites from a given type
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="M:XL.ZJ.ConnecFour.API.Controllers.GenericController`3.Get(System.Guid)">
+            <summary>
+            Retrieves all entity from a given type
+            </summary>
+            <param name="id"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XL.ZJ.ConnecFour.API.Controllers.GenericController`3.Post(`0,System.Boolean)">
+            <summary>
+            Creates an entity for a given type
+            </summary>
+            <param name="entity"></param>
+            <param name="rollback"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XL.ZJ.ConnecFour.API.Controllers.GenericController`3.Put(System.Guid,`0,System.Boolean)">
+            <summary>
+            Updated an existing entity
+            </summary>
+            <param name="id"></param>
+            <param name="entity"></param>
+            <param name="rollback"></param>
+            <returns></returns>
+        </member>
+        <member name="M:XL.ZJ.ConnecFour.API.Controllers.GenericController`3.Delete(System.Guid,System.Boolean)">
+            <summary>
+            Deletes an entity
+            </summary>
+            <param name="id"></param>
+            <param name="rollback"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

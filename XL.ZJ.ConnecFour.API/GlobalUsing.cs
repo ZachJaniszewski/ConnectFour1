@@ -1,0 +1,10 @@
+﻿global using Microsoft.AspNetCore.Authorization;
+global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.EntityFrameworkCore;
+global using XL.ZJ.ConnectFour.API.Controllers;
+global using XL.ZJ.ConnectFour.BL.Models;
+global using XL.ZJ.ConnectFour.PL.Data;
+global using XL.ZJ.ConnectFour.BL;
+global using XL.ZJ.ConnectFour.API.Hubs;
+global using XL.ZJ.ConnectFour.API.Helpers;
+global using XL.ZJ.ConnectFour.API.Services;
