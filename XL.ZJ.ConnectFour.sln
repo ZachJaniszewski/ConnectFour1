@@ -17,7 +17,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.PL.Test",
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.MigrationHandler", "XL.ZJ.ConnectFour.MigrationHandler\XL.ZJ.ConnectFour.MigrationHandler.csproj", "{9D308053-7934-4E12-BF9E-EE72C394176D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnecFour.API", "XL.ZJ.ConnecFour.API\XL.ZJ.ConnecFour.API.csproj", "{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnectFour.API", "XL.ZJ.ConnecFour.API\XL.ZJ.ConnectFour.API.csproj", "{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
