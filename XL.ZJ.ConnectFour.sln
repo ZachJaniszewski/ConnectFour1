@@ -17,7 +17,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.PL.Test",
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.MigrationHandler", "XL.ZJ.ConnectFour.MigrationHandler\XL.ZJ.ConnectFour.MigrationHandler.csproj", "{9D308053-7934-4E12-BF9E-EE72C394176D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XL.ZJ.ConnectFour.API", "XL.ZJ.ConnecFour.API\XL.ZJ.ConnectFour.API.csproj", "{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.API.Test", "XL.ZJ.ConnectFour.API.Test\XL.ZJ.ConnectFour.API.Test.csproj", "{CF8116A2-6AC1-4A30-9E67-E3E816923D48}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "XL.ZJ.ConnectFour.API", "XL.ZJ.ConnectFour.API\XL.ZJ.ConnectFour.API.csproj", "{F4C0E932-4CF7-4818-BF0A-2D385230C9C1}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -53,10 +55,14 @@ Global
 		{9D308053-7934-4E12-BF9E-EE72C394176D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9D308053-7934-4E12-BF9E-EE72C394176D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9D308053-7934-4E12-BF9E-EE72C394176D}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C19F14D1-1DF6-4E0D-93D1-DD7E29518224}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CF8116A2-6AC1-4A30-9E67-E3E816923D48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF8116A2-6AC1-4A30-9E67-E3E816923D48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF8116A2-6AC1-4A30-9E67-E3E816923D48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF8116A2-6AC1-4A30-9E67-E3E816923D48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4C0E932-4CF7-4818-BF0A-2D385230C9C1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4C0E932-4CF7-4818-BF0A-2D385230C9C1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4C0E932-4CF7-4818-BF0A-2D385230C9C1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4C0E932-4CF7-4818-BF0A-2D385230C9C1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
