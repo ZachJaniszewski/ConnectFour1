@@ -1,7 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
-using XL.ZJ.ConnectFour.API.Helpers;
-
-namespace XL.ZJ.ConnecFour.API.Controllers
+﻿namespace XL.ZJ.ConnecFour.API.Controllers
 {
     // T - Entity type - Director
     // U - Manager Type - DirectorManager

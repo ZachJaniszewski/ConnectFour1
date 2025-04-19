@@ -8,3 +8,5 @@ global using XL.ZJ.ConnectFour.BL;
 global using XL.ZJ.ConnectFour.API.Hubs;
 global using XL.ZJ.ConnectFour.API.Helpers;
 global using XL.ZJ.ConnectFour.API.Services;
+global using Microsoft.AspNetCore.SignalR;
+global using XL.ZJ.ConnecFour.API.Controllers;
