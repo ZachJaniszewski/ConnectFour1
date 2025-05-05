@@ -1,0 +1,71 @@
+﻿@model XL.ZJ.ConnectFour.PL.Entities.tblPlayer
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Player Statsr</title>
+    <style>
+        body {
+            font-family: Tahoma;
+            background-color: black;
+            color: white;
+            text-align: center;
+            margin: 20px;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+        }
+
+        .stats-container {
+            width: 300px;
+            margin: 0 auto;
+            background-color: darkgray;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .username {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .logout-button {
+            background-color: darkgray;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Connect Four</h1>
+
+    <div class="stats-container">
+        <div class="username">@Model.UserName</div>
+
+        <div class="stat-item">Wins: @Model.Wins</div>
+        <div class="stat-item">Losses: @Model.Losses</div>
+        <div class="stat-item">Draws: @Model.Draws</div>
+
+        <a href="/Game/ConnectFour"><button>Play Game</button></a>
+        <a href="/Home/Logout"><button class="logout-button">Logout</button></a>
+    </div>
+</body>
+</html>

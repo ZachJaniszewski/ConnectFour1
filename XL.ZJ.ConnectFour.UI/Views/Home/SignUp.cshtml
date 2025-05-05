@@ -1,0 +1,101 @@
+﻿@{
+    ViewData["Title"] = "Sign Up to play Connect Four";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign Up</title>
+    <style>
+        body {
+            font-family: Tahoma;
+            background-color: black;
+            color: white;
+            text-align: center;
+            margin: 0;
+            margin: 20px;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 70px;
+        }
+
+        h1 {
+            margin-bottom: 40px;
+        }
+
+        .login-box {
+            width: 300px;
+            margin: 0 auto;
+            background-color: darkgrey;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        form {
+            width: 260px;
+            margin: 0 auto;
+        }
+
+        input {
+            width: 260px;
+            margin-bottom: 15px;
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            width: 260px;
+            background-color: blue;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .signup-link {
+            margin-top: 20px;
+            padding-bottom: 10px;
+        }
+
+        .signup-link a {
+            color: blue;
+            text-decoration: none;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #333;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Connect Four</h1>
+    <div class="container">
+        <h2>Sign Up</h2>
+        <form action="/Home/Register" method="post">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Sign Up</button>
+        </form>
+        <div class="login-link">
+            <a href="/Home/Index">Already have an account? Login here</a>
+        </div>
+    </div>
+    <footer>
+        &copy; 2025 Connect Four Game. All rights reserved.
+    </footer>
+</body>
+</html>

@@ -14,39 +14,31 @@ namespace XL.ZJ.ConnectFour.API.Hubs
             this.logger = logger;
         }
 
-        // General message 
         public async Task SendMessage(string user, string message)
         {
             logger.LogWarning($"SendMessage: User: {user} {message}");
             await Clients.All.SendAsync("ReceiveMessage", user, message);
         }
 
-        // Notify clients about a new game
-        public async Task NotifyGameCreated(Guid gameId, string title)
+        // Create a new game
+        public async Task CreateGame(int gameId)
         {
-            logger.LogWarning($"NotifyGameCreated: GameId: {gameId} Title: {title}");
-            await Clients.All.SendAsync("GameCreated", gameId, title);
+            logger.LogWarning($"CreateGame: GameId: {gameId}");
+            await Clients.All.SendAsync("GameCreated", gameId);
         }
 
-        // Notify about a player move
-        public async Task NotifyPlayerMove(Guid gameId, int row, int column, int playerTurn)
+        // Join an existing game
+        public async Task JoinGame(int gameId)
         {
-            logger.LogWarning($"NotifyPlayerMove: GameId: {gameId} Row: {row} Column: {column} PlayerTurn: {playerTurn}");
-            await Clients.All.SendAsync("PlayerMoved", gameId, row, column, playerTurn);
+            logger.LogWarning($"JoinGame: GameId: {gameId}");
+            await Clients.All.SendAsync("PlayerJoined", gameId);
         }
 
-        // Notify about computer moves
-        public async Task NotifyComputerMove(Guid gameId, int row, int column)
+        // Make a move
+        public async Task MakeMove(int gameId, int column)
         {
-            logger.LogWarning($"NotifyComputerMove: GameId: {gameId} Row: {row} Column: {column}");
-            await Clients.All.SendAsync("ComputerMoved", gameId, row, column);
-        }
-
-        // Notify about game state updates
-        public async Task NotifyGameStateChange(Guid gameId, string status, bool isWinner)
-        {
-            logger.LogWarning($"NotifyGameStateChange: GameId: {gameId} Status: {status} IsWinner: {isWinner}");
-            await Clients.All.SendAsync("GameStateChanged", gameId, status, isWinner);
+            logger.LogWarning($"MakeMove: GameId: {gameId} Column: {column}");
+            await Clients.Others.SendAsync("PlayerMoved", gameId, column);
         }
 
         // Handle client connections
