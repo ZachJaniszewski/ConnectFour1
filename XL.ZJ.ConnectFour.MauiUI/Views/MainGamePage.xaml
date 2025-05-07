@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:XL.ZJ.ConnectFour.MauiUI.ViewModels"
+             x:Class="XL.ZJ.ConnectFour.MauiUI.Views.MainGamePage"
+             Title="Connect Four">
+
+    <ContentPage.BindingContext>
+        <viewmodels:GameVM/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="10">
+        <!-- Game Status -->
+        <Label Grid.Row="0"
+               Text="{Binding CurrentGameState.GameStatus}"
+               HorizontalOptions="Center"
+               FontSize="Large"/>
+
+        <!-- Game Board -->
+        <Grid Grid.Row="1"
+              x:Name="GameBoard"
+              RowDefinitions="*,*,*,*,*,*"
+              ColumnDefinitions="*,*,*,*,*,*,*">
+            
+        </Grid>
+
+        <!-- Game Controls -->
+        <HorizontalStackLayout Grid.Row="2"
+                               HorizontalOptions="Center"
+                               Spacing="10">
+            <Button Text="New Game"
+                    Command="{Binding StartNewGameCommand}"/>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>
