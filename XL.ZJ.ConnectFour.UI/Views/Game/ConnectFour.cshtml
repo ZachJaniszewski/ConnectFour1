@@ -306,7 +306,7 @@
                     }
 
                     // Send move to the server so the other player can see what move was made
-                    connection.invoke("NotifyPlayerMove", gameId, row, col, currentPlayer)
+                    connection.invoke("MakeMove", gameId, col)
                         .catch(function (err) {
                             console.error("Error sending move: " + err);
                         });
@@ -562,11 +562,14 @@
             return true;
         }
 
+             
         // Setup a SignalR connection
         function setupSignalR() {
             // Create the connection to our hub
             connection = new signalR.HubConnectionBuilder()
-                .withUrl("/connectfourhub")
+                .withUrl("https://localhost:7120/connectfourhub", {
+                    withCredentials: true 
+                })
                 .build();
 
             // Listen for messages from server
@@ -575,10 +578,25 @@
                 console.log(user + " says: " + message);
             });
 
+            // Add these two new event listeners here
+            connection.on("GameCreated", function (gameId) {
+                console.log("Game created with ID: " + gameId);
+                // Additional logic for game creation
+            });
+
+            connection.on("PlayerJoined", function (gameId) {
+                console.log("Player joined game: " + gameId);
+                if (isMultiplayer) {
+                    setupGame(false);
+                    statusDisplay.textContent = "Opponent joined! Your turn (Red)";
+                    gameActive = true;
+                }
+            });
+
             // Listen for opponent's moves
             connection.on("PlayerMoved", function (gameId, column) {
                 // Only process moves for the current game
-                if (gameId === gameId) {
+                if (gameId == gameId) {
                     // Handle the opponent's move
                     processOpponentMove(column);
                 }
@@ -588,11 +606,12 @@
             connection.start()
                 .then(function () {
                     console.log("You are connected to the game server!");
-                })  // Fixed missing closing parenthesis
+                })
                 .catch(function (err) {
                     console.log("Error connecting: " + err);
                 });
         }
+
         // Rename event methods to match the hub
         function createMultiplayerGame() {
             if (!connection) {
@@ -601,9 +620,12 @@
 
             // Generate a simple game ID
             gameId = Math.floor(10000 + Math.random() * 90000);
+            console.log("Game code: " + gameId);
+            statusDisplay.textContent = "Your game code is: " + gameId + ". Share this code with the other player";
 
             // Set player number
             playerNumber = 1;
+            isMultiplayer = true;
 
             // Tell the server we created a game
             connection.invoke("CreateGame", gameId)

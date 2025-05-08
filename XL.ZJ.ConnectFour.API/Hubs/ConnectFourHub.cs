@@ -24,21 +24,23 @@ namespace XL.ZJ.ConnectFour.API.Hubs
         public async Task CreateGame(int gameId)
         {
             logger.LogWarning($"CreateGame: GameId: {gameId}");
-            await Clients.All.SendAsync("GameCreated", gameId);
+            await Groups.AddToGroupAsync(Context.ConnectionId, gameId.ToString());
+            await Clients.Caller.SendAsync("GameCreated", gameId);
         }
 
         // Join an existing game
         public async Task JoinGame(int gameId)
         {
             logger.LogWarning($"JoinGame: GameId: {gameId}");
-            await Clients.All.SendAsync("PlayerJoined", gameId);
+            await Groups.AddToGroupAsync(Context.ConnectionId, gameId.ToString());
+            await Clients.Group(gameId.ToString()).SendAsync("PlayerJoined", gameId);
         }
 
         // Make a move
         public async Task MakeMove(int gameId, int column)
         {
             logger.LogWarning($"MakeMove: GameId: {gameId} Column: {column}");
-            await Clients.Others.SendAsync("PlayerMoved", gameId, column);
+            await Clients.OthersInGroup(gameId.ToString()).SendAsync("PlayerMoved", gameId, column);
         }
 
         // Handle client connections
