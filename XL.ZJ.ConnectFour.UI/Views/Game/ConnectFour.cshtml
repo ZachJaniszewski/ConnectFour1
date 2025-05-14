@@ -1,5 +1,13 @@
-﻿@{
+﻿@model XL.ZJ.ConnectFour.PL.Entities.tblPlayer
+@{
     Layout = null;
+
+    // Show deaault values when player model is null 
+    var userName = Model?.UserName ?? "Guest";
+    var wins = Model?.Wins ?? 0;
+    var losses = Model?.Losses ?? 0;
+    var draws = Model?.Draws ?? 0;
+    var playerId = Model?.Id.ToString() ?? Guid.Empty.ToString();
 }
 
 <!DOCTYPE html>
@@ -8,7 +16,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connect Four</title>
-    <!--Add in a Client Library for Signal R-->
+    <!--Add client library for SignalR-->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
     <style>
         body {
@@ -26,6 +34,16 @@
         .gameStatus {
             margin: 10px 0;
             font-weight: bold;
+        }
+
+        /* New style for player stats */
+        .playerStats {
+            margin-bottom: 15px;
+            font-size: 18px;
+            background-color: #333;
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 5px;
         }
 
         .gameBoard {
@@ -72,10 +90,19 @@
 <body>
     <h1>Connect Four</h1>
 
+    <!-- Add player stats display with null check -->
+    <div class="playerStats">
+        Player: @userName |
+        W: <span class="wins-count">@wins</span> -
+        L: <span class="losses-count">@losses</span> -
+        D: <span class="draws-count">@draws</span>
+    </div>
+
     <div class="gameStatus">Player 1's Turn</div>
 
-    <!-- Game board -->
-    <div class="gameBoard">
+    <!-- Game board - Add data-player-id attribute -->
+    <div class="gameBoard" data-player-id="@playerId">
+        <!-- Your existing rows and cells remain unchanged -->
         <!-- Row 1 -->
         <div class="row">
             <div class="cell"></div>
@@ -148,22 +175,24 @@
     </div>
 
     <script>
-        // Create the gmae state variable to track the current game
-        //Track whose turn it is
-        let currentPlayer = 1; 
-        //Check if the game is active
+        // Create the game state variables to track the current game
+        // Track whose turn it is
+        let currentPlayer = 1;
+        // Check if the game is active
         let gameActive = true;
-        //Check if the user is playing against the computer
+        // Check if the user is playing against the computer
         let playingAgainstComputer = false;
-        //Set computer to always play as player 2
+        // Set computer to always play as player 2
         let computerPlayer = 2;
+        // Add variable for player ID for stats tracking
+        let currentPlayerId = null;
 
         // SignalR variables for a multiplayer game
-        //signalr connection object
+        // SignalR connection object
         let connection = null;
-        //create a unique id for the game
+        // Create a unique id for the game
         let gameId = null;
-        //check if were in multiplayer mode
+        // Check if we're in multiplayer mode
         let isMultiplayer = false;
         let playerNumber = 1;
 
@@ -177,7 +206,7 @@
             [0, 0, 0, 0, 0, 0, 0]
         ];
 
-        // Constnat to hold refereence to the HTML elements that will beed updating
+        // Constants to hold reference to the HTML elements that will need updating
         const statusDisplay = document.querySelector('.gameStatus');
         const resetButton = document.getElementById('reset');
         const newGameButton = document.getElementById('newGame');
@@ -186,11 +215,29 @@
         const joinGameButton = document.getElementById('joinGame');
         const gameCodeInput = document.getElementById('gameCode');
 
+        // Function to update player stats
+        function updatePlayerStat(result) {
+            // Only update stats if we're connected to SignalR and have a valid player ID
+            if (!connection || !currentPlayerId || currentPlayerId === "00000000-0000-0000-0000-000000000000") {
+                console.log("Cannot update stats: Connection or valid player ID missing");
+                return;
+            }
+
+            // Call the RecordGameResult method on the hub
+            connection.invoke("RecordGameResult", currentPlayerId, result)
+                .then(function () {
+                    console.log("Game result recorded:", result);
+                })
+                .catch(function (err) {
+                    console.error("Error recording game result:", err);
+                });
+        }
+
         // Multiplayer button handlers
-        //when play vs. friend is clicked 
+        // When play vs. friend is clicked
         if (multiplayerGameButton) {
             multiplayerGameButton.onclick = function () {
-                // Show the game coe and join button
+                // Show the game code and join button
                 gameCodeInput.style.display = "inline-block";
                 joinGameButton.style.display = "inline-block";
                 // Create a new multiplayer game
@@ -198,47 +245,51 @@
             };
         }
 
-        // when play vs. computer is clicked 
+        // When play vs. computer is clicked
         if (computerGameButton) {
             computerGameButton.onclick = function () {
-                //make sure we are not doing a multiplayer game
+                // Make sure we are not doing a multiplayer game
                 isMultiplayer = false;
-                //release the SingnalR connection if there is one
-                connection = null; 
-                //Create a new game against the computer
+                // Release the SignalR connection if there is one
+                if (!connection) {
+                    setupSignalR();
+                }
+                // Create a new game against the computer
                 setupGame(true);
             };
         }
 
-        // when new game button is clicked
+        // When new game button is clicked
         newGameButton.onclick = function () {
-            // everything elese to a local 2 players game
+            // Everything else to a local 2 players game
             isMultiplayer = false;
-            connection = null; 
+            if (!connection) {
+                setupSignalR();
+            }
             setupGame(false);
         };
 
-        //when rest button is clicked
+        // When reset button is clicked
         resetButton.onclick = function () {
-            //rest the current game but keep the same mode
+            // Reset the current game but keep the same mode
             setupGame(playingAgainstComputer);
         };
 
-        //when join game button is clicked
+        // When join game button is clicked
         if (joinGameButton) {
             joinGameButton.onclick = function () {
-                //attemput to join an exising multiplayer game
+                // Attempt to join an existing multiplayer game
                 joinMultiplayerGame();
             };
         }
 
         // Set up the new game
-        //Create a function to initialzie of rest the game
+        // Create a function to initialize or reset the game
         function setupGame(vsComputer = false) {
             // Set game mode
             playingAgainstComputer = vsComputer;
 
-            // Make sure the board is clear--reset the game board array to all zeros
+            // Make sure the board is clear
             gameBoard = Array(6).fill().map(() => Array(7).fill(0));
 
             // Remove any red or yellow pieces from the board
@@ -250,30 +301,29 @@
             for (let col = 0; col < 7; col++) {
                 const cells = document.querySelectorAll(`.row .cell:nth-child(${col + 1})`);
                 cells.forEach(cell => {
-                    //store the colum number as a data attribute 
+                    // Store the column number as a data attribute
                     cell.dataset.col = col;
                     cell.onclick = function () { makeMove(col); };
                 });
             }
 
-            // Reset to player 1's turn forstart of new game
+            // Reset to player 1's turn for start of new game
             currentPlayer = 1;
             gameActive = true;
 
             // Update status messages to the user based on game mode
             if (isMultiplayer) {
-
-                //status messages for multiplayer games
+                // Status messages for multiplayer games
                 if (playerNumber === 1) {
                     statusDisplay.textContent = "Your turn (Red)";
                 } else {
                     statusDisplay.textContent = "Opponent's turn (Red)";
                 }
             } else if (vsComputer) {
-                //status messages for games against the computer
+                // Status messages for games against the computer
                 statusDisplay.textContent = "Your Turn (Red)";
             } else {
-                //for local games
+                // For local games
                 statusDisplay.textContent = "Player 1's Turn (Red)";
             }
         }
@@ -296,15 +346,6 @@
             if (placePiece(col)) {
                 // In multiplayer, notify other player of move
                 if (isMultiplayer && connection) {
-                    // Find what row the piece landed in
-                    let row = 0;
-                    for (let r = 5; r >= 0; r--) {
-                        if (gameBoard[r][col] !== 0) {
-                            row = r;
-                            break;
-                        }
-                    }
-
                     // Send move to the server so the other player can see what move was made
                     connection.invoke("MakeMove", gameId, col)
                         .catch(function (err) {
@@ -333,12 +374,18 @@
 
                     // Check for win
                     if (checkForWin(row, col)) {
-                        //Display message if there is a win!
+                        // Display message if there is a win!
                         if (isMultiplayer) {
                             statusDisplay.textContent = "You win!";
+                            updatePlayerStat("win");
                         } else if (playingAgainstComputer) {
-                            statusDisplay.textContent = currentPlayer === computerPlayer ?
-                                "Computer wins!" : "You win!";
+                            if (currentPlayer === computerPlayer) {
+                                statusDisplay.textContent = "Computer wins!";
+                                updatePlayerStat("loss");
+                            } else {
+                                statusDisplay.textContent = "You win!";
+                                updatePlayerStat("win");
+                            }
                         } else {
                             statusDisplay.textContent = `Player ${currentPlayer} (${currentPlayer === 1 ? 'Red' : 'Yellow'}) wins!`;
                         }
@@ -346,9 +393,10 @@
                         return true;
                     }
 
-                    // Check if the board is complety full and there is no winner/ For draw
+                    // Check if the board is completely full and there is no winner / For draw
                     if (isBoardFull()) {
                         statusDisplay.textContent = "Game ends in a draw!";
+                        updatePlayerStat("draw");
                         gameActive = false;
                         return true;
                     }
@@ -375,7 +423,7 @@
             return false;
         }
 
-        // Process move from opponent in a multyplayer game
+        // Process move from opponent in a multiplayer game
         function processOpponentMove(column) {
             // Find first empty cell in column
             for (let row = 5; row >= 0; row--) {
@@ -390,6 +438,7 @@
                     // Check for win
                     if (checkForWin(row, column)) {
                         statusDisplay.textContent = "Opponent wins!";
+                        updatePlayerStat("loss");
                         gameActive = false;
                         return;
                     }
@@ -397,6 +446,7 @@
                     // Check for draw
                     if (isBoardFull()) {
                         statusDisplay.textContent = "Game ends in a draw!";
+                        updatePlayerStat("draw");
                         gameActive = false;
                         return;
                     }
@@ -408,7 +458,8 @@
                 }
             }
         }
-        //AI For computer moves
+
+        // AI For computer moves
         // Computer makes a move
         function makeComputerMove() {
             if (!gameActive || currentPlayer !== computerPlayer) return;
@@ -422,7 +473,7 @@
 
         // Choose a column for the computer
         function pickComputerColumn() {
-            // Computer tries try to find a winning move
+            // Computer tries to find a winning move
             for (let col = 0; col < 7; col++) {
                 // Skip full columns
                 if (gameBoard[0][col] !== 0) continue;
@@ -562,19 +613,29 @@
             return true;
         }
 
-             
         // Setup a SignalR connection
         function setupSignalR() {
+            // Get player ID from the data attribute
+            let playerIdFromData = document.querySelector(".gameBoard").dataset.playerId;
+
+            // Only set current player ID if it's a valid GUID (not empty or Guid.Empty)
+            if (playerIdFromData && playerIdFromData !== "00000000-0000-0000-0000-000000000000") {
+                currentPlayerId = playerIdFromData;
+                console.log("Current player ID:", currentPlayerId);
+            } else {
+                console.log("No valid player ID found, stats won't be tracked");
+            }
+
             // Create the connection to our hub
             connection = new signalR.HubConnectionBuilder()
-                .withUrl("https://localhost:7120/connectfourhub", {
-                    withCredentials: true 
+                .withUrl("https://bigprojectapi-120524460.azurewebsites.net/connectfourhub", {
+                    withCredentials: true
                 })
                 .build();
 
             // Listen for messages from server
             connection.on("ReceiveMessage", function (user, message) {
-                // Log messagges to the console
+                // Log messages to the console
                 console.log(user + " says: " + message);
             });
 
@@ -602,13 +663,28 @@
                 }
             });
 
+            // Add these new event handlers for stats tracking
+            connection.on("StatsUpdated", function (stats) {
+                console.log("Stats updated:", stats);
+                // Update the UI with new stats
+                if (stats) {
+                    document.querySelector(".wins-count").textContent = stats.wins;
+                    document.querySelector(".losses-count").textContent = stats.losses;
+                    document.querySelector(".draws-count").textContent = stats.draws;
+                }
+            });
+
+            connection.on("ErrorMessage", function (message) {
+                console.error("Error from server:", message);
+            });
+
             // Start the connection
             connection.start()
                 .then(function () {
                     console.log("You are connected to the game server!");
                 })
                 .catch(function (err) {
-                    console.log("Error connecting: " + err);
+                    console.error("Error connecting:", err);
                 });
         }
 
@@ -662,47 +738,22 @@
             connection.invoke("JoinGame", gameId)
                 .then(function () {
                     setupGame(false);
-                    statusDisplay.textContent = "Joined the game! Waiting for opponent to move";
+                    statusDisplay.textContent = "Joined the game. Waiting for opponent's move";
                 })
                 .catch(function (err) {
                     console.error("Error joining game: " + err);
-                    alert("Failed to join the game. Please check the game code.");
+                    alert("Failed to join the game.");
                 });
         }
 
-        // Update makeMove function to use the correct SignalR method
-        function makeMove(col) {
-            // Do nothing if game is over
-            if (!gameActive) return;
+        // Initialize the game when the page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize SignalR connection
+            setupSignalR();
 
-            // In multiplayer, only allow moves on your turn
-            if (isMultiplayer && currentPlayer !== playerNumber) {
-                console.log("Not your turn!");
-                return;
-            }
-
-            // Do nothing if it's the computer's turn
-            if (playingAgainstComputer && currentPlayer === computerPlayer) return;
-
-            // Try to place the piece
-            if (placePiece(col)) {
-                // In multiplayer, notify other player of move
-                if (isMultiplayer && connection) {
-                    // Send move to the server so the other player can see what move was made
-                    connection.invoke("MakeMove", gameId, col)
-                        .catch(function (err) {
-                            console.error("Error sending move: " + err);
-                        });
-                }
-
-                // If playing against computer, computer makes a move
-                if (playingAgainstComputer && gameActive) {
-                    setTimeout(makeComputerMove, 750);
-                }
-            }
-        }
-
+            // Set up initial game state
+            setupGame(false);
+        });
     </script>
-
 </body>
 </html>

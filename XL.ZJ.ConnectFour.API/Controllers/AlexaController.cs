@@ -23,7 +23,7 @@ namespace XL.ZJ.ConnectFour.API.Controllers
                     switch (alexaRequest.Request.Intent.Name)
                     {
                         case "StartGame":
-                            response.Response.OutputSpeech.Text = "Player one, make your move by saying drop piece in column followed by a number 1 through 7.";
+                            response.Response.OutputSpeech.Text = "Make your move by saying drop piece in column followed by a number 1 through 7.";
                             break;
                         case "MakeMoveIntent":
                             var columnSlot = alexaRequest.Request.Intent.Slots["column"];
@@ -34,7 +34,7 @@ namespace XL.ZJ.ConnectFour.API.Controllers
                             }
                             else
                             {
-                                response.Response.OutputSpeech.Text = "I didn't understand what you said. Please try again.";
+                                response.Response.OutputSpeech.Text = "I didn't understand. Please try again.";
                             }
                             break;
                     }

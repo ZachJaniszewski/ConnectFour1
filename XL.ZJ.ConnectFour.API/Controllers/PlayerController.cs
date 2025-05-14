@@ -1,6 +1,6 @@
-﻿using XL.ZJ.ConnecFour.API.Controllers;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using XL.ZJ.ConnectFour.API.Models;
-
 namespace XL.ZJ.ConnectFour.API.Controllers
 {
     [Route("api/[controller]")]
@@ -8,7 +8,6 @@ namespace XL.ZJ.ConnectFour.API.Controllers
     public class PlayerController : GenericController<Player, PlayerManager, ConnectFourEntities>
     {
         private readonly IPlayerService _playerService;
-
         public PlayerController(
             IPlayerService playerService,
             ILogger<PlayerController> logger,
@@ -27,7 +26,6 @@ namespace XL.ZJ.ConnectFour.API.Controllers
                 logger.LogWarning("Authentication unsuccessful for {UserName}", model.UserName);
                 return BadRequest(new { message = "Username or password is incorrect" });
             }
-
             logger.LogWarning("Authentication successful for {UserName}", model.UserName);
             return Ok(response);
         }
@@ -38,5 +36,6 @@ namespace XL.ZJ.ConnectFour.API.Controllers
             var players = _playerService.GetAll();
             return Ok(players);
         }
+     
     }
 }
