@@ -1,8 +1,11 @@
-﻿namespace XL.ZJ.ConnectFour.BL.Test
+﻿using XL.ZJ.ConnetFour.Reporting;
+
+namespace XL.ZJ.ConnectFour.BL.Test
 {
     [TestClass]
     public class utGame : utBase<tblGame>
     {
+
         [TestMethod]
         public async Task LoadTest()
         {

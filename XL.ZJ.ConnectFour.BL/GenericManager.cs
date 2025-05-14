@@ -11,6 +11,38 @@
             this.logger = logger;
         }
 
+        public static string[,] ConvertData<U>(List<U> entities, string[] columns)
+        {
+            try
+            {
+                // Convert a list to a 2d array
+                string[,] data = new string[entities.Count + 1, columns.Length];
+                int counter = 0;
+
+                for (int i = 0; i < columns.Length; i++)
+                {
+                    data[counter, i] = columns[i];
+                }
+                counter++;
+
+                foreach (var entity in entities)
+                {
+                    for (int i = 0; i < columns.Length; i++)
+                    {
+                        data[counter, i] = entity.GetType().GetProperty(columns[i]).GetValue(entity, null).ToString();
+                    }
+                    counter++;
+                }
+                return data;
+
+            }
+            catch (Exception)
+            {
+
+                throw;
+            }
+        }
+
         public V Map<U, V>(U objfrom)
         {
             V objTo = (V)Activator.CreateInstance(typeof(V));
