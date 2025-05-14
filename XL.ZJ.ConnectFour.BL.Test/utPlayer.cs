@@ -1,8 +1,20 @@
-﻿namespace XL.ZJ.ConnectFour.BL.Test
+﻿using XL.ZJ.ConnetFour.Reporting;
+
+namespace XL.ZJ.ConnectFour.BL.Test
 {
     [TestClass]
     public class utPlayer : utBase<tblPlayer>
     {
+
+        [TestMethod]
+        public async Task ExportDataTest()
+        {
+            List<Player> entities = await new PlayerManager(options, logger).LoadAsync();
+            string[] columns = new string[] { "Id", "UserName", "Password", "Wins", "Losses", "Draws" };
+            var data = PlayerManager.ConvertData(entities, columns);
+            Excel.Export("player.xlsx", data);
+        }
+
         [TestMethod]
         public async Task LoadTest()
         {

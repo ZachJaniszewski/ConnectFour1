@@ -32,6 +32,7 @@
   <ItemGroup>
     <ProjectReference Include="..\XL.ZJ.ConnectFour.BL.Models\XL.ZJ.ConnectFour.BL.Models.csproj" />
     <ProjectReference Include="..\XL.ZJ.ConnectFour.BL\XL.ZJ.ConnectFour.BL.csproj" />
+    <ProjectReference Include="..\XL.ZJ.ConnetFour.Reporting\XL.ZJ.ConnetFour.Reporting.csproj" />
   </ItemGroup>
 
   <ItemGroup>

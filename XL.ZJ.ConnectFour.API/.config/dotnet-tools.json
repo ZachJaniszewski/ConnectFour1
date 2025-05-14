@@ -6,13 +6,6 @@
       "version": "9.0.4",
       "commands": [
         "dotnet-ef"
-      ]
-    },
-    "swashbuckle.aspnetcore.cli": {
-      "version": "6.5.0",
-      "commands": [
-        "swagger"
-      ]
     }
   }
 }
