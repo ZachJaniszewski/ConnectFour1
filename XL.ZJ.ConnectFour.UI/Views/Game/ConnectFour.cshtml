@@ -217,20 +217,44 @@
 
         // Function to update player stats
         function updatePlayerStat(result) {
-            // Only update stats if we're connected to SignalR and have a valid player ID
+            console.log("Attempting to update stats with result:", result);
+
+            updateLocalStats(result);
+
+            // Update stats on the database
             if (!connection || !currentPlayerId || currentPlayerId === "00000000-0000-0000-0000-000000000000") {
-                console.log("Cannot update stats: Connection or valid player ID missing");
+                console.log("Cannot update stats to database");
                 return;
             }
 
             // Call the RecordGameResult method on the hub
             connection.invoke("RecordGameResult", currentPlayerId, result)
                 .then(function () {
-                    console.log("Game result recorded:", result);
+                    console.log("Game result recorded on server:", result);
                 })
                 .catch(function (err) {
                     console.error("Error recording game result:", err);
                 });
+        }
+
+        // update stats on the game screen 
+        function updateLocalStats(result) {
+            // Get current displayed stats
+            let wins = parseInt(document.querySelector(".wins-count").textContent) || 0;
+            let losses = parseInt(document.querySelector(".losses-count").textContent) || 0;
+            let draws = parseInt(document.querySelector(".draws-count").textContent) || 0;
+
+            // Update stats based on result
+            if (result === "win") wins++;
+            else if (result === "loss") losses++;
+            else if (result === "draw") draws++;
+
+            // Update display
+            document.querySelector(".wins-count").textContent = wins;
+            document.querySelector(".losses-count").textContent = losses;
+            document.querySelector(".draws-count").textContent = draws;
+
+            console.log("Updated stats locally:", { wins, losses, draws });
         }
 
         // Multiplayer button handlers
@@ -628,7 +652,7 @@
 
             // Create the connection to our hub
             connection = new signalR.HubConnectionBuilder()
-                .withUrl("https://bigprojectapi-120524460.azurewebsites.net/connectfourhub", {
+                .withUrl("https://bigprojectapi-300088297.azurewebsites.net/connectfourhub", {
                     withCredentials: true
                 })
                 .build();
@@ -665,12 +689,10 @@
 
             // Add these new event handlers for stats tracking
             connection.on("StatsUpdated", function (stats) {
-                console.log("Stats updated:", stats);
-                // Update the UI with new stats
+                console.log("Stats updated from server:", stats);
+                // Update the UI with new stats from server
                 if (stats) {
-                    document.querySelector(".wins-count").textContent = stats.wins;
-                    document.querySelector(".losses-count").textContent = stats.losses;
-                    document.querySelector(".draws-count").textContent = stats.draws;
+                    updateStatsDisplay(stats.wins, stats.losses, stats.draws);
                 }
             });
 
@@ -754,6 +776,32 @@
             // Set up initial game state
             setupGame(false);
         });
+
+        function updateStatsDisplay(wins, losses, draws) {
+            // Update the display elements
+            document.querySelector(".wins-count").textContent = wins;
+            document.querySelector(".losses-count").textContent = losses;
+            document.querySelector(".draws-count").textContent = draws;
+            console.log("Stats display updated:", { wins, losses, draws });
+        }
+
+        
+        function updateLocalStats(result) {
+            // Get current displayed stats
+            let wins = parseInt(document.querySelector(".wins-count").textContent) || 0;
+            let losses = parseInt(document.querySelector(".losses-count").textContent) || 0;
+            let draws = parseInt(document.querySelector(".draws-count").textContent) || 0;
+
+            // Update based on result
+            if (result === "win") wins++;
+            else if (result === "loss") losses++;
+            else if (result === "draw") draws++;
+
+            // Update display
+            updateStatsDisplay(wins, losses, draws);
+            console.log("Updated stats locally:", { wins, losses, draws });
+        }
+
     </script>
 </body>
 </html>
