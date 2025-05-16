@@ -19,7 +19,7 @@ namespace XL.ZJ.ConnectFour.API.Models
     public class Session
     {
         [JsonPropertyName("new")]
-        //set up the new conversation between alwna and the user
+        //set up the new conversation between alezxa and the user
         public bool New { get; set; }
 
         [JsonPropertyName("sessionId")]
@@ -36,10 +36,10 @@ namespace XL.ZJ.ConnectFour.API.Models
     {
         [JsonPropertyName("type")]
 
-        //identify the type of request from the user..start, make move, etc...
+        //identify the type of request from the user
         public string Type { get; set; }
 
-        //create a session ID for the new request
+        //create a session id for the new request
         [JsonPropertyName("requestId")]
         public string RequestId { get; set; }
 

@@ -2,7 +2,7 @@
 @{
     Layout = null;
 
-    // Show deaault values when player model is null 
+    // Show default values when player model is null 
     var userName = Model?.UserName ?? "Guest";
     var wins = Model?.Wins ?? 0;
     var losses = Model?.Losses ?? 0;
@@ -36,7 +36,7 @@
             font-weight: bold;
         }
 
-        /* New style for player stats */
+       
         .playerStats {
             margin-bottom: 15px;
             font-size: 18px;
@@ -642,12 +642,12 @@
             // Get player ID from the data attribute
             let playerIdFromData = document.querySelector(".gameBoard").dataset.playerId;
 
-            // Only set current player ID if it's a valid GUID (not empty or Guid.Empty)
+            // Only set current player ID if it's a valid GUID 
             if (playerIdFromData && playerIdFromData !== "00000000-0000-0000-0000-000000000000") {
                 currentPlayerId = playerIdFromData;
                 console.log("Current player ID:", currentPlayerId);
             } else {
-                console.log("No valid player ID found, stats won't be tracked");
+                console.log("No valid player ID foundd");
             }
 
             // Create the connection to our hub
